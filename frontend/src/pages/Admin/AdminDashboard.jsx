@@ -494,7 +494,7 @@ const AdminDashboard = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Allocate Budget ($)</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Allocate Budget (₹)</label>
                   <input 
                     type="number" required min="0" step="0.01"
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"

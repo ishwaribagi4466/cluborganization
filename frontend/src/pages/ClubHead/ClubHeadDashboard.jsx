@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import axios from 'axios';
 import { AuthContext } from '../../context/AuthContext';
-import { CalendarPlus, Users, DollarSign, BarChart3, PlusCircle, Building, CheckCircle, Check, X, Eye, QrCode, Megaphone, MessageSquare, Trash2, Image as ImageIcon } from 'lucide-react';
+import { CalendarPlus, Users, IndianRupee, BarChart3, PlusCircle, Building, CheckCircle, Check, X, Eye, QrCode, Megaphone, MessageSquare, Trash2, Image as ImageIcon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
 import { toast } from 'sonner';
@@ -277,7 +277,7 @@ const ClubHeadDashboard = () => {
         {[
           { id: 'events', label: 'Event Management', icon: CalendarPlus, color: 'text-indigo-600', border: 'border-indigo-600' },
           { id: 'members', label: 'Members & Applications', icon: Users, color: 'text-pink-600', border: 'border-pink-600' },
-          { id: 'budget', label: 'Budget Tracker', icon: DollarSign, color: 'text-green-600', border: 'border-green-600' },
+          { id: 'budget', label: 'Budget Tracker', icon: IndianRupee, color: 'text-green-600', border: 'border-green-600' },
           { id: 'announcements', label: 'Announcements', icon: Megaphone, color: 'text-blue-600', border: 'border-blue-600' },
           { id: 'performance', label: 'Performance Analysis', icon: BarChart3, color: 'text-purple-600', border: 'border-purple-600' }
         ].map(tab => (
@@ -541,7 +541,7 @@ const ClubHeadDashboard = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Cost ($)</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Cost (₹)</label>
                   <input 
                     type="number" required min="0" step="0.01"
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
@@ -560,16 +560,16 @@ const ClubHeadDashboard = () => {
             <div className="grid grid-cols-3 gap-4">
               <div className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm text-center">
                 <p className="text-sm text-gray-500 font-medium">Total Allocated</p>
-                <h3 className="text-3xl font-bold text-gray-900 mt-2">${budget.amount}</h3>
+                <h3 className="text-3xl font-bold text-gray-900 mt-2">₹{budget.amount}</h3>
               </div>
               <div className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm text-center">
                 <p className="text-sm text-gray-500 font-medium">Total Expenses</p>
-                <h3 className="text-3xl font-bold text-red-600 mt-2">${totalExpenses}</h3>
+                <h3 className="text-3xl font-bold text-red-600 mt-2">₹{totalExpenses}</h3>
               </div>
               <div className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm text-center">
                 <p className="text-sm text-gray-500 font-medium">Remaining Balance</p>
                 <h3 className={`text-3xl font-bold mt-2 ${remainingBudget < 0 ? 'text-red-600' : 'text-green-600'}`}>
-                  ${remainingBudget}
+                  ₹{remainingBudget}
                 </h3>
               </div>
             </div>
@@ -588,7 +588,7 @@ const ClubHeadDashboard = () => {
                         <p className="font-medium text-gray-900">{exp.description}</p>
                         <p className="text-xs text-gray-500">{new Date(exp.date).toLocaleDateString()}</p>
                       </div>
-                      <span className="font-bold text-red-600">-${exp.cost}</span>
+                      <span className="font-bold text-red-600">-₹{exp.cost}</span>
                     </div>
                   ))
                 )}
