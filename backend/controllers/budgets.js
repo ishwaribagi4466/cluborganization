@@ -5,7 +5,7 @@ const Club = require('../models/Club');
 const getBudget = async (req, res) => {
   const { clubId } = req.params;
   try {
-    let budget = await Budget.findOne({ clubId });
+    let budget = await Budget.findOne({ clubId }).populate('expenses.eventId', 'title');
     if (!budget) {
       budget = await Budget.create({ clubId, amount: 0, expenses: [] });
     }
@@ -18,7 +18,7 @@ const getBudget = async (req, res) => {
 // Add expense / update budget (Club Head)
 const updateBudget = async (req, res) => {
   const { clubId } = req.params;
-  const { amount, expenseDescription, expenseCost } = req.body;
+  const { amount, expenseDescription, expenseCost, eventId } = req.body;
   
   try {
     const club = await Club.findById(clubId);
@@ -37,7 +37,7 @@ const updateBudget = async (req, res) => {
     }
     
     if (expenseDescription && expenseCost) {
-       budget.expenses.push({ description: expenseDescription, cost: expenseCost });
+       budget.expenses.push({ description: expenseDescription, cost: expenseCost, eventId });
     }
     
     await budget.save();

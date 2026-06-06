@@ -17,7 +17,7 @@ const ClubHeadDashboard = () => {
   
   const [newEvent, setNewEvent] = useState({ title: '', description: '', date: '', clubId: '' });
   const [eventImageFile, setEventImageFile] = useState(null);
-  const [newExpense, setNewExpense] = useState({ description: '', cost: '' });
+  const [newExpense, setNewExpense] = useState({ description: '', cost: '', eventId: '' });
   
   const [announcements, setAnnouncements] = useState([]);
   const [newAnnouncement, setNewAnnouncement] = useState('');
@@ -129,11 +129,12 @@ const ClubHeadDashboard = () => {
     try {
       await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/budgets/${myClubs[0]._id}`, {
         expenseDescription: newExpense.description,
-        expenseCost: Number(newExpense.cost)
+        expenseCost: Number(newExpense.cost),
+        eventId: newExpense.eventId || null
       }, { headers: getAuthHeaders() });
       
       toast.success("Expense added!");
-      setNewExpense({ description: '', cost: '' });
+      setNewExpense({ description: '', cost: '', eventId: '' });
       fetchBudget(myClubs[0]._id);
     } catch (error) {
       toast.error(error.response?.data?.message || "Failed to add expense");
@@ -541,6 +542,19 @@ const ClubHeadDashboard = () => {
                   />
                 </div>
                 <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Associated Event (Optional)</label>
+                  <select 
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                    value={newExpense.eventId}
+                    onChange={e => setNewExpense({...newExpense, eventId: e.target.value})}
+                  >
+                    <option value="">None</option>
+                    {myEvents.map(evt => (
+                      <option key={evt._id} value={evt._id}>{evt.title}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Cost (₹)</label>
                   <input 
                     type="number" required min="0" step="0.01"
@@ -585,7 +599,10 @@ const ClubHeadDashboard = () => {
                   budget.expenses.map((exp, idx) => (
                     <div key={idx} className="p-4 px-6 flex justify-between items-center hover:bg-gray-50">
                       <div>
-                        <p className="font-medium text-gray-900">{exp.description}</p>
+                        <p className="font-medium text-gray-900">
+                          {exp.eventId && exp.eventId.title ? `${exp.eventId.title} - ` : ''}
+                          {exp.description}
+                        </p>
                         <p className="text-xs text-gray-500">{new Date(exp.date).toLocaleDateString()}</p>
                       </div>
                       <span className="font-bold text-red-600">-₹{exp.cost}</span>

@@ -6,6 +6,7 @@ const budgetSchema = new mongoose.Schema({
   expenses: [{
     description: String,
     cost: Number,
+    eventId: { type: mongoose.Schema.Types.ObjectId, ref: 'Event' },
     date: { type: Date, default: Date.now }
   }]
 }, { timestamps: true });
